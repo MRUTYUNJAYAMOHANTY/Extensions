@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallucination Detector - Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #667eea;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .setting-item {
+            margin-bottom: 20px;
+        }
+
+        .setting-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .setting-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .setting-description {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+        }
+
+        .status-message {
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #1565c0;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 24px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Hallucination Detector Settings</h1>
+            <p>Configure how the extension scans for suspicious claims</p>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-title">📡 API Configuration</div>
+            
+            <div class="info-box">
+                ℹ️ To use advanced fact-checking, add your API keys. Free APIs are available from Google, Wikipedia, and others.
+            </div>
+
+            <div class="setting-item">
+                <label class="setting-label">Google Fact Check API Key</label>
+                <div class="setting-description">Optional: Get a free key from <a href="https://developers.google.com/fact-check/tools/api" target="_blank">Google Developers</a></div>
+                <input type="password" id="googleApiKey" placeholder="Enter your API key (optional)">
+            </div>
+
+            <div class="setting-item">
+                <label class="setting-label">Custom Fact-Check URL</label>
+                <div class="setting-description">Leave blank to use default sources (Wikipedia, Google Fact Check)</div>
+                <input type="text" id="customApiUrl" placeholder="https://example.com/api/verify">
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-title">⚙️ Scanning Behavior</div>
+
+            <div class="setting-item">
+                <label class="setting-label">Minimum Claim Length (characters)</label>
+                <input type="number" id="minClaimLength" min="5" max="100" value="10">
+            </div>
+
+            <div class="setting-item">
+                <label class="setting-label">Maximum Claim Length (characters)</label>
+                <input type="number" id="maxClaimLength" min="50" max="500" value="300">
+            </div>
+
+            <div class="setting-item">
+                <label class="setting-label">Confidence Threshold (%)</label>
+                <div class="setting-description">Only highlight claims below this confidence level</div>
+                <input type="number" id="confidenceThreshold" min="0" max="100" value="50">
+            </div>
+
+            <div class="setting-item checkbox-item">
+                <input type="checkbox" id="scanOnPageLoad" checked>
+                <label class="setting-label">Auto-scan when page loads</label>
+            </div>
+
+            <div class="setting-item checkbox-item">
+                <input type="checkbox" id="scanDynamicContent" checked>
+                <label class="setting-label">Scan dynamically added content</label>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-title">👁️ Display Settings</div>
+
+            <div class="setting-item">
+                <label class="setting-label">Highlight Color</label>
+                <input type="text" id="highlightColor" value="#fff3cd" placeholder="#fff3cd">
+            </div>
+
+            <div class="setting-item checkbox-item">
+                <input type="checkbox" id="showTooltips" checked>
+                <label class="setting-label">Show verification tooltips on hover</label>
+            </div>
+
+            <div class="setting-item checkbox-item">
+                <input type="checkbox" id="showConfidenceScore" checked>
+                <label class="setting-label">Display confidence scores</label>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-title">🔒 Privacy & Data</div>
+
+            <div class="setting-item checkbox-item">
+                <input type="checkbox" id="anonymizeRequests" checked>
+                <label class="setting-label">Anonymize API requests</label>
+            </div>
+
+            <div class="setting-item checkbox-item">
+                <input type="checkbox" id="storeResults" checked>
+                <label class="setting-label">Cache verification results (improves performance)</label>
+            </div>
+
+            <div class="setting-item">
+                <label class="setting-label">Data Retention (days)</label>
+                <div class="setting-description">How long to keep cached results</div>
+                <input type="number" id="dataRetention" min="1" max="90" value="15">
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="button-group">
+                <button class="btn-primary" id="saveBtn">💾 Save Settings</button>
+                <button class="btn-secondary" id="resetBtn">↻ Reset to Defaults</button>
+            </div>
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-title">ℹ️ About</div>
+            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">
+                <strong>AI Hallucination Detector</strong> v1.0.0
+            </p>
+            <p style="font-size: 12px; color: #999; margin-bottom: 10px;">
+                This extension helps identify suspicious claims and potential AI hallucinations by cross-checking statements against reliable sources.
+            </p>
+            <p style="font-size: 12px; color: #999;">
+                Always verify important information through official sources. This tool provides estimates only.
+            </p>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

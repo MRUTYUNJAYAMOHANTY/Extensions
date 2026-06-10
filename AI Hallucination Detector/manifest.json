@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "AI Hallucination Detector",
+  "version": "1.0.0",
+  "description": "Detect and fact-check AI hallucinations and suspicious claims on webpages",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/scripts/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/scripts/content.js"],
+      "css": ["src/ui/highlight.css"],
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_title": "AI Hallucination Detector",
+    "default_icon": {
+      "16": "public/icons/icon-16.svg",
+      "48": "public/icons/icon-48.svg",
+      "128": "public/icons/icon-128.svg"
+    }
+  },
+  "options_page": "src/ui/options.html",
+  "icons": {
+    "16": "public/icons/icon-16.svg",
+    "48": "public/icons/icon-48.svg",
+    "128": "public/icons/icon-128.svg"
+  }
+}

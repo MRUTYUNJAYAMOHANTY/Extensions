@@ -1,0 +1,19 @@
+{
+  "name": "ai-hallucination-detector",
+  "version": "1.0.0",
+  "description": "A browser extension that detects and fact-checks suspicious claims and AI hallucinations",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "build": "echo 'Building extension...'",
+    "dev": "echo 'Development mode - load unpacked extension in chrome://extensions/'",
+    "test": "echo 'Run tests with: npm run test'"
+  },
+  "keywords": [
+    "ai-hallucination",
+    "fact-checking",
+    "misinformation",
+    "browser-extension",
+    "chrome"
+  ]
+}
